@@ -1,0 +1,71 @@
+{
+  "status": "directory_verified",
+  "source": "https://everquest.allakhazam.com/db/skills",
+  "chrome_entries": 734,
+  "mapped_entries": 734,
+  "missing_entries": 0,
+  "profile_checks": {
+    "Fishing": "https://everquest.allakhazam.com/db/skill/15",
+    "Sneak": "https://everquest.allakhazam.com/db/skill/31",
+    "Bash": "https://everquest.allakhazam.com/db/skill/75"
+  },
+  "repeated_names": {
+    "Baking Mastery": [
+      589,
+      966
+    ],
+    "Fury of Magic": [
+      412,
+      615
+    ],
+    "Fury of Magic Mastery": [
+      413,
+      524,
+      823
+    ],
+    "Innate See Invis": [
+      720,
+      964
+    ],
+    "Mastery of the Past": [
+      440,
+      515
+    ],
+    "Nature's Boon": [
+      521,
+      946
+    ],
+    "Radiant Cure": [
+      446,
+      549
+    ],
+    "Shield Block": [
+      667,
+      891
+    ],
+    "Spell Casting Subtlety": [
+      291,
+      516
+    ],
+    "Strikethrough": [
+      83,
+      535
+    ]
+  },
+  "browse_category_counts": {
+    "Combat and weapons": 18,
+    "Casting and instruments": 16,
+    "Other directory entries": 674,
+    "Tradeskills": 12,
+    "Utility and movement": 14
+  },
+  "graph_nodes": 735,
+  "graph_edges": 734,
+  "hashes": {
+    "allakhazam-capture.json": "8e0363d4c9288c5613d1428b8b0cb35a13b95a69adf2a8f0fb465774547c3fbb",
+    "graph.json": "df4e1079efbfdca1aa57ab4716c9dff9149a81d23cfc9885ebc7bc561d2e3325",
+    "graph.html": "227cbd14d04a6926f4c7a41a0a8c03268fbe584becffd2c95bfaeaf88716d6a7",
+    "SKILLS.md": "ab8ff4517f113f394b0d1c1272d494a10378d84222bf1856ca702caf443af7aa",
+    "README.md": "25b8f2a2141d9a0d2e849bdd227befdf76c486c1b45d3036e48b2ee0d0f3e260"
+  }
+}

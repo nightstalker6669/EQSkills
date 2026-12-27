@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EQSkills</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui,sans-serif;background:#17201d;color:#eeeee6}
+body{max-width:69rem;margin:2rem auto;padding:0 1.1rem} h1{font:3rem/1 Georgia,serif;color:#f2d898;margin:.5rem 0}
+p{margin:.5rem 0} a{color:#ffd692} a:hover{color:#fff1d0}
+header{border-bottom:1px solid #556259;padding:0 0 1.1rem}
+.filters{display:flex;flex-wrap:wrap;gap:1rem;margin:1.1rem 0}
+label{display:grid;gap:.35rem} input,select,button{font:inherit;padding:.45rem .6rem;background:#26352e;color:inherit;border:1px solid #738475;border-radius:.25rem}
+input{width:min(21rem,78vw)} button{cursor:pointer} button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid #e9ba65;outline-offset:3px}
+section{border:1px solid #526859;border-radius:.5rem;overflow:hidden}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.55rem .7rem;border-bottom:1px solid #435349}
+th{background:#293b30}.page{padding:.65rem;display:flex;align-items:center;gap:.7rem}
+@media(max-width:500px){td,th{padding:.4rem;overflow-wrap:anywhere}}
+</style>
+</head>
+<body>
+<header><h1>EQSkills</h1><p><span id="total"></span> in the EverQuest skill directory. <a href="https://everquest.allakhazam.com/db/skills">Allakhazam source</a></p></header>
+<div class="filters">
+<label>Skill name or ID<input id="q" type="search" placeholder="Try Fishing, Sneak, or Bash"></label>
+<label>Browse category<select id="group"><option value="">All categories</option></select></label>
+</div>
+<p id="count" role="status"></p>
+<section aria-label="Skill matches">
+<table><thead><tr><th scope="col">Skill</th><th scope="col">Allakhazam ID</th><th scope="col">Browse category</th></tr></thead><tbody id="results"></tbody></table>
+<div class="page"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+</section>
+<script type="application/json" id="data">__SKILLS__</script>
+<script>
+const get=id=>document.getElementById(id);
+const rows=JSON.parse(get('data').textContent);
+const perPage=35;
+let page=0, matches=[];
+for(const group of [...new Set(rows.map(row=>row.group))].sort()) get('group').add(new Option(group,group));
+get('total').textContent=rows.length+' entries';
+function render(){
+  const n=Math.max(1,Math.ceil(matches.length/perPage));
+  get('count').textContent=matches.length+' matching skill entries';
+  get('page').textContent='Page '+(page+1)+' of '+n;
+  get('prev').disabled=page===0;
+  get('next').disabled=page===n-1;
+  const table=get('results');
+  table.replaceChildren();
+  for(const record of matches.slice(page*perPage,(page+1)*perPage)){
+    const row=table.insertRow(), link=document.createElement('a');
+    link.textContent=record.name;link.href=record.url;link.target='_blank';link.rel='noopener noreferrer';
+    row.insertCell().append(link);row.insertCell().textContent=record.id;row.insertCell().textContent=record.group;
+  }
+  if(!matches.length){
+    const cell=table.insertRow().insertCell();cell.colSpan=3;cell.textContent='No matching skills.';
+  }
+}
+function search(){
+  const query=get('q').value.trim().toLowerCase(), category=get('group').value;
+  matches=rows.filter(r=>(!category||r.group===category)&&(/^\d+$/.test(query)?String(r.id)===query:r.name.toLowerCase().includes(query)));
+  page=0;render();
+}
+get('q').addEventListener('input',search);
+get('group').addEventListener('change',search);
+get('prev').onclick=()=>{page--;render();};
+get('next').onclick=()=>{page++;render();};
+search();
+</script>
+</body>
+</html>
